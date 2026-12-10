@@ -29,7 +29,7 @@ a{color:inherit}
 <style>
 .sky{position:fixed;inset:0;pointer-events:none;z-index:0}
 .sky{--k:1}@media(min-width:900px){.sky{--k:1.7}}
-@media(max-width:600px){.sky{--k:.85;z-index:2}.sky .s{left:var(--mx)!important;top:var(--my)!important}body[data-v=pro] .sky{z-index:0}}
+@media(max-width:600px){.sky{--k:.85}.sky .s{left:var(--mx)!important;top:var(--my)!important}}
 .sky .s{position:absolute;width:calc(var(--z)*var(--k)*1px);aspect-ratio:1;height:auto;translate:-50% -50%;rotate:var(--r);filter:drop-shadow(0 0 6px light-dark(rgba(80,170,240,.55),rgba(110,200,255,.6))) drop-shadow(0 3px 4px rgba(10,50,90,.25));animation:tw 4s ease-in-out var(--d) infinite}
 @keyframes tw{0%,100%{opacity:.7;scale:.82}50%{opacity:1;scale:1}}
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:clamp(28px,6vh,64px) 18px 40px}
