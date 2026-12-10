@@ -176,7 +176,7 @@ const L=[
 ];
 const ar='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 const H=L.map(l=>`<li><a class="lk" href="${l.u}" target="_blank" rel="noopener" style="--c:${l.c};--r:${l.r||l.c}"><span class="ic">${I[l.i]}</span><span><span class="nm">${l.n}</span><span class="hd">${l.h}</span></span>${ar}</a></li>`).join('');
-const X=[{n:'Baton Caillou',h:'Code GATSA10 · merch officiel',u:'https://batoncaillou.fr/promo/GATSA10?utm_source=twitch&utm_medium=social',i:'shop',c:'#2a2118',r:'#e0b84a'}];
+const X=[{n:'Baton Caillou',h:'-10 % avec le code GATSA10',u:'https://batoncaillou.fr/promo/GATSA10?utm_source=twitch&utm_medium=social',i:'shop',c:'#2a2118',r:'#e0b84a'}];
 document.getElementById('links').innerHTML=H+X.map(l=>`<li><a class="lk" href="${l.u}" target="_blank" rel="noopener" style="--c:${l.c};--r:${l.r}"><span class="ic">${I[l.i]}</span><span><span class="nm">${l.n}</span><span class="hd">${l.h}</span></span>${ar}</a></li>`).join('');
 
 let C={updated:'2026-12-10',twitch:425,tiktok:828,instagram:72,discord:15};
