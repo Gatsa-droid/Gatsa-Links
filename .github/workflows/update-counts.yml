@@ -1,0 +1,48 @@
+name: Mise à jour des compteurs
+
+on:
+  schedule:
+    - cron: "13 4 * * *"   # chaque nuit vers 5 h 13 (heure de Paris en hiver)
+  workflow_dispatch:        # bouton "Run workflow" pour lancer à la main
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Récupérer Twitch et Discord
+        run: |
+          set -u
+          old_tw=$(jq -r '.twitch' counts.json)
+          old_dc=$(jq -r '.discord' counts.json)
+
+          tw=$(curl -fsS --max-time 20 "https://decapi.me/twitch/followcount/gatsa_" || true)
+          dc=$(curl -fsS --max-time 20 "https://discord.com/api/v9/invites/sQ7huJjD?with_counts=true" | jq -r '.approximate_member_count // empty' || true)
+
+          # on garde l'ancienne valeur si la réponse n'est pas un nombre
+          [[ "$tw" =~ ^[0-9]+$ ]] || tw=$old_tw
+          [[ "$dc" =~ ^[0-9]+$ ]] || dc=$old_dc
+
+          echo "Twitch : $old_tw -> $tw | Discord : $old_dc -> $dc"
+
+          if [ "$tw" != "$old_tw" ] || [ "$dc" != "$old_dc" ]; then
+            today=$(TZ=Europe/Paris date +%F)
+            jq -c --argjson tw "$tw" --argjson dc "$dc" --arg d "$today" \
+              '.twitch=$tw | .discord=$dc | .updated=$d' counts.json > counts.tmp
+            mv counts.tmp counts.json
+          fi
+
+      - name: Enregistrer si ça a changé
+        run: |
+          if ! git diff --quiet counts.json; then
+            git config user.name "gatsa-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Compteurs mis à jour"
+            git push
+          else
+            echo "Aucun changement."
+          fi
