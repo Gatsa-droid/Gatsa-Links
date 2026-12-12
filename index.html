@@ -191,7 +191,7 @@ const X=[{n:'Baton Caillou',h:'-10 % avec le code GATSA10',u:'https://batoncaill
 document.getElementById('links').innerHTML=H+X.map(l=>`<li><a class="lk bc" href="${l.u}" target="_blank" rel="noopener" style="--c:${l.c};--r:${l.r}"><span class="ic"><img src="${l.img}" alt="B'C"></span><span><span class="nm">${l.n}</span><span class="hd">${l.h}</span></span>${ar}</a></li>`).join('');
 
 let C={updated:'2026-12-12',twitch:425,tiktok:831,instagram:74,discord:15};
-const U={Twitch:['twitch','followers'],TikTok:['tiktok','abonnés'],Instagram:['instagram','abonnés'],Discord:['discord','membres']};const K=Object.values(U);
+const U={Twitch:['twitch','followers'],TikTok:['tiktok','followers'],Instagram:['instagram','followers'],Discord:['discord','membres']};const K=Object.values(U);
 const f=n=>Number(n||0).toLocaleString('fr-FR');
 const show=()=>{
   document.getElementById('links2').innerHTML=L.map(l=>{const[k,u]=U[l.n];return `<li><a class="lk" href="${l.u}" target="_blank" rel="noopener" style="--c:${l.c};--r:${l.r||l.c}"><span class="ic">${I[l.i]}</span><span><span class="nm">${l.n}</span><span class="hd"><b>${f(C[k])}</b> ${u}</span></span>${ar}</a></li>`}).join('');
