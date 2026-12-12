@@ -180,10 +180,10 @@ const I={
  discord:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 5.3A16.5 16.5 0 0 0 15.4 4l-.5 1a15 15 0 0 0-5.8 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.8a16.6 16.6 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.8 11.8 0 0 0 11.4 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.5 16.5 0 0 0 5-2.5c.4-4.4-.7-8.2-3-11.5ZM8.5 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>'
 };
 const L=[
- {n:'Twitch',h:'twitch.tv/gatsa_',t:'Viens chill en live sur Valo',u:'https://www.twitch.tv/gatsa_',i:'twitch',c:'#9146ff'},
- {n:'TikTok',h:'@gatsa____',t:'Mes meilleurs clips Valo',u:'https://www.tiktok.com/@gatsa____',i:'tiktok',c:'#111827',r:'#25f4ee'},
- {n:'Instagram',h:'@gatsa___',t:'Les coulisses hors stream',u:'https://www.instagram.com/gatsa___/',i:'insta',c:'linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)',r:'#d62976'},
- {n:'Discord',h:'Rejoins le serveur',t:'Viens papoter avec la commu',u:'https://discord.gg/sQ7huJjD',i:'discord',c:'#5865f2'}
+ {n:'Twitch',h:'twitch.tv/gatsa_',t:'Lives gaming &amp; bonne vibe',u:'https://www.twitch.tv/gatsa_',i:'twitch',c:'#9146ff'},
+ {n:'TikTok',h:'@gatsa____',t:'Clips gaming &amp; fous rires',u:'https://www.tiktok.com/@gatsa____',i:'tiktok',c:'#111827',r:'#25f4ee'},
+ {n:'Instagram',h:'@gatsa___',t:'Mon quotidien &amp; lifestyle',u:'https://www.instagram.com/gatsa___/',i:'insta',c:'linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)',r:'#d62976'},
+ {n:'Discord',h:'Rejoins le serveur',t:'Viens jouer avec la commu',u:'https://discord.gg/sQ7huJjD',i:'discord',c:'#5865f2'}
 ];
 const ar='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 const H=L.map(l=>`<li><a class="lk" href="${l.u}" target="_blank" rel="noopener" style="--c:${l.c};--r:${l.r||l.c}"><span class="ic">${I[l.i]}</span><span><span class="nm">${l.n}</span><span class="hd">${l.t||l.h}</span></span>${ar}</a></li>`).join('');
