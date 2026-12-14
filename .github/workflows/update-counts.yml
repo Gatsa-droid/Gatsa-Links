@@ -21,7 +21,7 @@ jobs:
           old_dc=$(jq -r '.discord' counts.json)
 
           tw=$(curl -fsS --max-time 20 "https://decapi.me/twitch/followcount/gatsa_" || true)
-          dc=$(curl -fsS --max-time 20 "https://discord.com/api/v9/invites/ruPaUpJWTh?with_counts=true" | jq -r '.approximate_member_count // empty' || true)
+          dc=$(curl -fsS --max-time 20 "https://discord.com/api/v9/invites/bxCQyWe7hR?with_counts=true" | jq -r '.approximate_member_count // empty' || true)
 
           # on garde l'ancienne valeur si la réponse n'est pas un nombre
           [[ "$tw" =~ ^[0-9]+$ ]] || tw=$old_tw
